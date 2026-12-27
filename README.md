@@ -8,6 +8,13 @@
 
 You have just changed how search works and are ready to open a pull request. Did you link the issue? Did you add a test for the fix? **prcontract** checks your changes against the project's rules before you ask a teammate to review them.
 
+<!-- jpml-release-en -->
+### What's new in 0.1.1
+
+- A new portable launcher for Windows x64 lets you run prcontract without installing Python separately.
+- The Windows launcher keeps your current working directory and preserves the arguments you enter.
+<!-- /jpml-release-en -->
+
 Run the same checks in a terminal and in GitHub Actions. The rules live in [`.prcontract.toml`](.prcontract.toml) at the root of your project. The checks run without a language model.
 
 ![prcontract reporting a missing issue link and a warning about a change without tests](assets/check.png)
@@ -15,6 +22,8 @@ Run the same checks in a terminal and in GitHub Actions. The rules live in [`.pr
 *The change to `src/search.py` has no linked issue and includes no test changes. Two checks were skipped. Duplicate detection needs GitHub access, and this example has no local commands configured.*
 
 ### Run your first local check
+
+For **Windows x64**, install Git, then download [the portable ZIP](https://github.com/jiriproucil/prcontract/releases/download/v0.1.1/prcontract-Windows-x64.zip) and extract the entire archive. Keep `prcontract.exe` together with the included `runtime` folder so the launcher can find Python. You do not need to install Python separately. Open a terminal in your project and use the full path to `prcontract.exe` in place of `prcontract` from step 2 onwards. The launcher keeps your current working directory, so relative paths such as `pr.txt` refer to files in your project. To install from source instead, start at step 1.
 
 1. Install Git and Python 3.11 or later. Download and extract the prcontract source. From its root directory, run the following commands in your Python environment.
 
@@ -76,7 +85,7 @@ The test rule compares file paths. To run tests, set up `[commands].run` and use
 ### GitHub and check results
 
 - To check an existing pull request, run `prcontract check --pr "owner/repo#42"` with the actual repository and number. Private repositories require access through `GH_TOKEN` or `GITHUB_TOKEN`.
-- See this project's [workflow](.github/workflows/pr-contract.yml) and [action definition](action.yml) for a working example. The line `uses: ./` loads the action from this repository. In another repository with access to the action, use `uses: jiriproucil/prcontract@v0.1.0`. The workflow reads configuration from the base branch and never runs commands from the proposed changes.
+- See this project's [workflow](.github/workflows/pr-contract.yml) and [action definition](action.yml) for a working example. The line `uses: ./` loads the action from this repository. In another repository with access to the action, use `uses: jiriproucil/prcontract@v0.1.1`. The workflow reads configuration from the base branch and never runs commands from the proposed changes.
 - Use `--format json` for machine-readable results or `--format markdown` for a table. By default, the process exits with `0` for success, `1` for a failed rule at error severity and `2` for a usage, configuration, Git or API error. Use `--fail-on warn` to fail on warnings too.
 
 ---
@@ -87,6 +96,13 @@ The test rule compares file paths. To run tests, set up `[commands].run` and use
 
 Upravili jste vyhledávání a chystáte pull request. Nechybí v popisu odkaz na řešený úkol? Přidali jste k opravě i test? **prcontract** zkontroluje změny podle pravidel vašeho projektu ještě předtím, než o revizi požádáte kolegu.
 
+<!-- jpml-release-cs -->
+### Co je nového ve verzi 0.1.1
+
+- Nový přenosný spouštěč pro Windows x64 umožňuje používat prcontract bez samostatné instalace Pythonu.
+- Spouštěč pro Windows zachová aktuální pracovní složku i zadané argumenty.
+<!-- /jpml-release-cs -->
+
 Stejná pravidla můžete spouštět v terminálu i v GitHub Actions. Ukládají se do souboru [`.prcontract.toml`](.prcontract.toml) v kořeni projektu. Program k vyhodnocení nepotřebuje jazykový model.
 
 ![Výstup prcontract s chybějícím odkazem na úkol a upozorněním na změnu bez testů](assets/check.png)
@@ -94,6 +110,8 @@ Stejná pravidla můžete spouštět v terminálu i v GitHub Actions. Ukládají
 *V ukázce chybí odkaz na úkol a soubor `src/search.py` se změnil bez odpovídající změny testů. Dvě kontroly se přeskočily. Hledání duplicit potřebuje GitHub a projekt zatím nemá nastavené vlastní příkazy.*
 
 ### První místní kontrola
+
+Pro **Windows x64** nainstalujte Git a rozbalte [přenosný ZIP](https://github.com/jiriproucil/prcontract/releases/download/v0.1.1/prcontract-Windows-x64.zip). Rozbalte celý archiv a ponechte složku `runtime` vedle souboru `prcontract.exe`, aby spouštěč našel přibalený Python. Samostatná instalace Pythonu není potřeba. Otevřete terminál ve svém projektu a začněte krokem 2. Místo `prcontract` zadejte celou cestu k `prcontract.exe`. Spouštěč zachová aktuální pracovní složku, takže relativní cesty jako `pr.txt` odkazují na soubory ve vašem projektu. Pro instalaci ze zdrojů začněte krokem 1.
 
 1. Připravte si Git a Python 3.11 nebo novější. Stáhněte a rozbalte zdroje prcontract. V jejich kořenové složce spusťte následující příkazy ve svém prostředí Pythonu.
 
@@ -155,7 +173,7 @@ Pravidlo pro testy porovnává cesty změněných souborů. Samotné testy spust
 ### GitHub a výsledky kontroly
 
 - Pro existující pull request použijte `prcontract check --pr "owner/repo#42"`. Dosaďte skutečný název a číslo. Pro soukromé projekty potřebujete přístup přes `GH_TOKEN` nebo `GITHUB_TOKEN`.
-- Pro ukázku nastavení GitHub Actions otevřete [workflow tohoto projektu](.github/workflows/pr-contract.yml) a [definici akce](action.yml). Zápis `uses: ./` načítá akci přímo z tohoto repozitáře. V jiném projektu s přístupem k akci zadejte `uses: jiriproucil/prcontract@v0.1.0`. Workflow čte konfiguraci z cílové větve. Příkazy z kontrolovaných změn nespouští.
+- Pro ukázku nastavení GitHub Actions otevřete [workflow tohoto projektu](.github/workflows/pr-contract.yml) a [definici akce](action.yml). Zápis `uses: ./` načítá akci přímo z tohoto repozitáře. V jiném projektu s přístupem k akci zadejte `uses: jiriproucil/prcontract@v0.1.1`. Workflow čte konfiguraci z cílové větve. Příkazy z kontrolovaných změn nespouští.
 - Pomocí `--format json` získáte strojově čitelný výstup. Volba `--format markdown` vytvoří tabulku. Výchozí návratové kódy jsou `0` při úspěchu, `1` při nesplněném pravidle se závažností chyby a `2` při chybě volání, konfigurace, Gitu nebo API. S `--fail-on warn` kontrolu zastaví i upozornění.
 
 [↑ English](#guide-en) · [↑ Česky](#guide-cs)

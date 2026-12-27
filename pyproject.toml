@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prcontract"
-version = "0.1.0"
+version = "0.1.1"
 description = "Deterministic pull-request contract checks: make a PR prove it is worth reviewing. No LLM, no AI detection."
 authors = [{name = "jiriproucil", email = "j.proucil@gmail.com"}]
 requires-python = ">=3.11"
